@@ -116,5 +116,4 @@ export const team = [
   { n: 'Janmariz Anyayahan', r: 'Sr. Multimedia Artist', photo: 'janmariz' },
   { n: 'Joshua Solis', r: 'Sr. Multimedia Artist', photo: 'joshua' },
   { n: 'Misha Concepcion', r: 'Multimedia Artist', photo: 'misha' },
-  { n: 'Shania Duay', r: 'Multimedia Artist', photo: 'shania' },
 ];

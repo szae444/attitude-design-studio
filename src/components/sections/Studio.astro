@@ -60,7 +60,7 @@ const pad = (n) => String(n).padStart(2, '0');
 
   .team-head { margin-top: clamp(112px, 12vw, 176px); }
 
-  /* 14 people + 1 CTA tile = 15 → 5 / 3 columns divide evenly; 2 columns let the CTA span */
+  /* 13 people + a CTA tile spanning 2 = 15 slots → clean rows at 5 and 3 columns; at 2 columns the CTA takes one slot (14 = 7 rows) */
   .crew {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(32px, 3.4vw, 48px) clamp(12px, 1.4vw, 20px);
@@ -95,7 +95,7 @@ const pad = (n) => String(n).padStart(2, '0');
 
   .crew__cta {
     display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--s-6);
-    aspect-ratio: 4 / 5; padding: var(--s-5);
+    grid-column: span 2; padding: var(--s-5);
     border-radius: var(--radius); border: 1px solid var(--line-d);
   }
   .crew__cta-t {
@@ -110,7 +110,13 @@ const pad = (n) => String(n).padStart(2, '0');
   }
   @media (max-width: 600px) {
     .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .crew__cta { grid-column: 1 / -1; aspect-ratio: auto; min-height: 200px; }
+    .crew__cta { grid-column: auto; padding: var(--s-4); }
+    .crew__cta-t { font-size: clamp(1.25rem, 6vw, 1.6rem); }
+    .crew__cta :global(.btn) { max-width: 100%; gap: 8px; padding-left: 12px; font-size: 12px; }
     .member__n { left: var(--s-2); top: var(--s-2); font-size: 10px; padding: 4px 7px; }
+  }
+  @media (max-width: 360px) {
+    .crew__cta :global(.btn__dot) { display: none; }
+    .crew__cta :global(.btn) { padding-right: 12px; }
   }
 </style>
