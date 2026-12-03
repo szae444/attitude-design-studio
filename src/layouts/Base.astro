@@ -10,7 +10,6 @@ const {
   title = 'Attitude Design Studio | Creative & Digital Marketing Agency',
   description = 'Attitude Design Studio is a creative and digital marketing agency, established in 2019, helping brands grow through strategic marketing, distinctive branding, social media management and creative content production.',
 } = Astro.props;
-const favicon = '/favicon.svg';
 
 // Search & sharing: one official address, a preview image (public/og.jpg, built by tools/make-social.mjs),
 // and business info Google can read (schema.org Organization + WebSite).
@@ -64,8 +63,11 @@ const website = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" href={favicon} type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- Brand "a" mark (source: references/brand/ads-a-mark-original.jpg) -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script type="application/ld+json" set:html={JSON.stringify([org, website])} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
